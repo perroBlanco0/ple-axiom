@@ -1,0 +1,13 @@
+# ple-axiom: engineering-reviewer harness for Physical-Engineering's Last Exam.
+# artifacts/ were generated with this harness on gpt-oss-120b served locally (vLLM), judge DeepSeek-V4.1-Flash.
+name: ple-axiom
+model_api: google-cloud/gpt-oss-120b
+install: >-
+  uv venv --python 3.12 /opt/harness/venv
+  && uv pip install --python /opt/harness/venv/bin/python -r {src}/requirements.txt
+serve: /opt/harness/venv/bin/python {src}/serve.py
+env:
+  COMPACT_AT_TOKENS: "90000"
+  PLE_MANIFEST: "1"
+  PLE_ZOOM: "1"
+  PLE_CHECKER: "1"

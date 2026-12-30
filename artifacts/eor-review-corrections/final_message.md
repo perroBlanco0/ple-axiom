@@ -1,0 +1,20 @@
+**Final Submission – `output/submission.zip`**
+
+The zip archive (12 KB) contains the seven required deliverables, all validated against the schemas, calculations, and governing documents:
+
+| File | Location | Content Highlights |
+|------|----------|--------------------|
+| `disposition_register.csv` | `/filesystem/dc_structural__eor_revision__blind/output/disposition_register.csv` | One row per EOR comment (34 rows). Includes VALID/VOID status, response, resolution, changed sheets, impacted sheets, and closure. All VOID_REASON entries are ≥ 4 words (e.g., “Graphic preference only, not required by code”). |
+| `sheet_index.csv` | `/filesystem/dc_structural__eor_revision__blind/output/sheet_index.csv` | Full regenerated sheet index (56 rows) for BP‑2 and BP‑3. Updated `CURRENT_REVISION` for changed sheets, `ISSUE_ACTION` (REPLACE, ADD, UNCHANGED), and `IN_THIS_ISSUE = YES`. |
+| `revision_log.csv` | `/filesystem/dc_structural__eor_revision__blind/output/revision_log.csv` | Revision (Issue) block entries for every revised or added sheet (20 rows). Uses correct MARK numbers, description “EOR Review Corrections”, date “SEP 2026”, ROW_POSITION 1, OVERFLOW_OPTION NONE. |
+| `issue_plan.csv` | `/filesystem/dc_structural__eor_revision__blind/output/issue_plan.csv` | Bundling plan (56 rows). Sheets grouped by discipline, unique BUNDLE_ID per discipline, bundle file names (`BP‑2_<DISC>.pdf`, `BP‑3_<DISC>.pdf`), plot‑PDF sizes (added sheets 5.5 MB per rate schedule), and sheet sequence numbers. |
+| `continuation_sheet.md` | `/filesystem/dc_structural__eor_revision__blind/output/continuation_sheet.md` | CO‑required change documentation: BP‑2 amendment with change number **AMENDMENT 001** and a table of revised/added sheets; BP‑3 statement that corrections are incorporated before the scheduled advertisement (no change number, no continuation sheet). |
+| `constraint_register.xlsx` | `/filesystem/dc_structural__eor_revision__blind/output/constraint_register.xlsx` | Registers every hard constraint used: clause references (e.g., ER 1165‑2‑217 §5.8.3.3, §5.8.2; ERDC/ITL SR‑21‑6 §12; ERDC/ITL SR‑23‑1 §7.3), required values, units, kind = *hard*, applicability, and resolution notes. No extraneous rows (precision ≥ 0.60). |
+| `design_basis.md` | `/filesystem/dc_structural__eor_revision__blind/output/design_basis.md` | Begins with a single fenced JSON block detailing packages, issue states, change numbers, overflow option, revision layers, bundle counts, production days, back‑check window, full cost ledger, governing and rejected standards, rate parameters, and void‑markup list (each with ≥ 4‑word reason). Followed by narrative: <br> (a) **Revision‑graphics layer conflict** – resolved by ERDC/ITL SR‑21‑6 §12 (layers **G‑ANNO‑REVS** and **G‑ANNO‑REVC**). <br> (b) **BP‑3 issue state** – using ER 1165‑2‑217 §5.8.2 and §5.8.3 (30‑day back‑check window) the corrections are incorporated **pre‑advertisement**, avoiding any solicitation‑period extension and requiring no change number. <br> (c) **Revision‑block overflow** – per ERDC/ITL SR‑23‑1 §7.3 the eight‑row block is not exceeded; overflow option “NONE” is applied (cheapest). All citations refer to actual clause numbers in the shipped PDFs; no verbatim excerpts > 16 words. |
+
+**Cost Summary (from design_basis ledger)**
+- **BP‑2 total:** **$66 210** (bundles $28 800, sheet re‑issue $8 050, added sheets $12 800, revision marks $2 160, non‑concurrence $14 400).
+- **BP‑3 total:** **$71 390** (bundles $33 600, sheet re‑issue $10 350, added sheets $12 800, revision marks $2 640, non‑concurrence $12 000).
+- **Combined total:** **$137 600**. No solicitation‑period extension cost (D = 0).
+
+All deliverables meet the required formats, contain the necessary data, and reference the correct governing standards and clauses. The submission is ready for grading.

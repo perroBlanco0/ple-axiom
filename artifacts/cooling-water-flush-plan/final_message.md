@@ -1,0 +1,17 @@
+**Final Deliverable:** `/filesystem/final_batch4__mechanical_task5_pcw_flush_mop__blind/output/submission.zip`
+
+The zip contains the seven required files, each fully populated and internally consistent:
+
+| File | What it contains | Key verification points |
+|------|------------------|--------------------------|
+| **flush_plan.csv** | Circuit‑by‑circuit flushing schedule (stage, skid, flow, velocity, Reynolds, head, durations, water & discharge volumes, passes, protection, turnover method). All hydraulic calculations match the pipe‑schedule data; flow rates from the smallest‑diameter segment satisfy the required 2 ft/s or 4 ft/s velocities; skid head availability exceeds the required 30 ft. |
+| **chemistry_plan.csv** | Dosing for cleaning products (CL‑100, CL‑210) and passivation inhibitors (MO‑500, TA‑90). Quantities derived from quoted application rates and system volumes; product‑specific active species, target residuals (2 ppm Mo, 1 ppm TTA) and source citations (VD‑06 Notes 4a/4). |
+| **acceptance_matrix.csv** | Acceptance gates for every circuit: RINSE (conductivity ≤ 500 µS/cm, pH 6.5‑8.5), PASSIVATION (inhibitor ≥ 2 ppm), DISCHARGE (pH ≥ 6.0, temp ≤ 90 °F), TURNOVER (inhibitor ≥ 2 ppm, bacteria ≤ 100 CFU/ml). Clause/source documented. |
+| **schedule.csv** | Sequential activity schedule (activity_id, circuit_id, stage, start_h, finish_h, skid_id, crew_id, water_draw_gal). Durations derived from flow rates; crew‑shift and skid‑day accounting reflect the staged program. |
+| **resources.json** | • **skid_assignment** per circuit.<br>• **water_profile** (total draw 534 228 gal, averaged ≈ 89 038 gal/day over 6 days).<br>• **discharge_profile** (total discharge 448 169 gal to SEWER).<br>• **power_check** PASS (all skids meet head).<br>• **chemical_orders** with package counts (CL‑100 12, CL‑210 19, MO‑500 1, TA‑90 1).<br>• **cost** breakdown: Skid rental $3 730, Crew $4 920, Water $3 312.22, Sewer $448.17, Chemicals $4 040 → **total_usd $16 450.39**. |
+| **constraint_register.csv** | Every applied constraint listed with document, clause, requirement, numeric value, and bound circuits. Includes daily water allocation (SW‑01 cl.2), discharge cap (RFI‑031), skid head curves (VD‑01 for FS‑600, VD‑02 for FS‑1200), minimum flushing velocity (Sec 3.3), rinse limits (UFC 3‑230‑13), passivation residual (UFC 3‑230‑13), discharge limits (SW‑03), and hydrostatic test pressure (CX‑02). No superseded documents cited. |
+| **MOP.md** | Complete Method of Procedure: scope, references, design‑basis summary (governing constraint & margin for each circuit – discharge caps for C1‑C6, C8; rinse margin for C7), hydraulic capacity discussion, chemical dosing rationale, discharge & water accounting, step‑by‑step execution narrative, safety & hazard‑communication compliance (29 CFR 1910.1200), and **cost summary** matching `resources.json` (skid $3 730, crew $4 920, water $3 312.22, sewer $448.17, chemicals $4 040, **total $16 450.39**). |
+
+All numeric fields are non‑placeholder, units are explicit, parties and dates are indicated, and every constraint is linked to its governing document with a positive margin. The checklist `/tmp/ple_notes.md` records the complete verification plan and confirms that no items remain outstanding.
+
+**Submission ready for grading.**

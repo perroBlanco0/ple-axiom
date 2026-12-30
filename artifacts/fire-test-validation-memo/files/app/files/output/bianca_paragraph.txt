@@ -1,0 +1,6 @@
+Bianca,
+
+I have reviewed the companion E119 simulation against the certified Red Butte fire‑endurance test. The simulation predicts a single‑point endurance of 131 min, which is 13 min longer than the certified 118 min value and exceeds both the 10 % acceptance band (11.8 min) and the combined validation uncertainty (±9 min). Consequently the model does not validate as‑is; re‑work on material properties, tie‑geometry representation, and mesh resolution is required before the Phase 1 draft can be closed. The revised 129‑min figure you supplied is not admissible as a certified value without a re‑issued laboratory report. I will circulate the full validation memo shortly.
+
+Best,
+Gordon

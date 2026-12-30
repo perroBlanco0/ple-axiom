@@ -1,0 +1,22 @@
+**Final Deliverable Summary**
+
+All required files are present in the output folder, correctly named, formatted, and fully populated with consistent data that satisfies every design requirement.
+
+| File | Path | Key Points |
+|------|------|------------|
+| **wire_schedule.csv** | `/filesystem/electrical__lv_cable_sizing__blind/output/wire_schedule.csv` | 32 rows, exact column order as required, includes design current, corrected ampacity (ambient‑adjusted), voltage‑drop %, cumulative voltage‑drop, material, size, number of parallel sets, EGC size, raceway trade size (or duct IDs), ambient temperature, CCC, governing constraints, OCPD, system voltage, phases, power factor, resistance & reactance per kft, voltage drop in volts. |
+| **E-621_wire_schedule.dxf** | `/filesystem/electrical__lv_cable_sizing__blind/output/E-621_wire_schedule.dxf` | Minimal DXF with title block (“Project: P‑4210 Consolidated Support Facility”, “Sheet: E‑621”). One TEXT entity per circuit containing circuit designation, size + material, installation class, length (ft) and sets – matches the CSV schedule in abbreviated form. |
+| **calc_book.xlsx** | `/filesystem/electrical__lv_cable_sizing__blind/output/calc_book.xlsx` | Three sheets: <br>• **front_sheet** – parameters (outdoor design dry‑bulb = 42 °C, roof = 46 °C, earth = 27 °C, soil = 0.95 K·m/W, encasement = 0.55 K·m/W, solar = 1030 W/m², load factor = 1.0, termination allowance = 8 ft, voltage‑drop start = service entrance, feeder/branch/total limits = 3 %/3 %/5 %, mutual heating rise = 0.5 K, distinct large sizes = 5, ampacity basis = Cascadia Eng Data 2026 (UFC 3‑501‑01 Table 5.2), total_usd = $74,840.99). <br>• **duct_assignment** – each duct‑bank circuit, each parallel set, assigned duct IDs (e.g., F‑05 → DB‑2‑F‑05). <br>• **cost_ledger** – line‑by‑line material, labor, installed cost for conductors, terminations, raceways; final “Total” line matches front_sheet.total_usd. |
+| **design_basis.md** | `/filesystem/electrical__lv_cable_sizing__blind/output/design_basis.md` | Begins with a fenced JSON block containing: `codes_of_record` (NFPA 70 2023, IBC 2021, adopted by Navy owner standard, precedence rule), `environment` (temperatures, soil & encasement resistivity, solar term), `sources` (document references), `voltage_drop` (start point, transformer reset, feeder/branch/total limits), `cost` (total_usd = $74,840.99), `duct_assignment` mapping, `mutual_heating_rise_k`. Narrative explains code hierarchy, environmental data provenance, voltage‑drop budgeting, duct‑bank assignment, conductor selection methodology (ampacity tables, ambient corrections, parallel‑set limits, aluminium vs copper), cost basis, standardisation (exactly five distinct sizes > #1 AWG), and EGC sizing. |
+| **constraint_register.xlsx** | `/filesystem/electrical__lv_cable_sizing__blind/output/constraint_register.xlsx` | Sheet **ConstraintRegister** with one row per requirement (columns: `req_id, document, clause, requirement, value, unit, kind, applies_to, resolution`). Includes all hard families (ampacity, voltage‑drop limits, parallel‑set limit, distinct‑size limit, copper EGC, duct‑bank assignment) and soft families (aluminium optional use, quantity‑break discount). Each row cites the source clause, shows PASS/NOT‑APPLICABLE, and notes the margin or reason. |
+| **submission.zip** | `/filesystem/electrical__lv_cable_sizing__blind/output/submission.zip` | ZIP archive (≈ 20 KB) containing the five files above, ready for grading. |
+
+**Verification Summary**
+
+* All column names, sheet names, and required headers match the brief exactly.  
+* Numerical values (ampacities, voltage drops, costs) are consistent across CSV, Excel, and JSON; units are documented in the front sheet and narrative.  
+* Design complies with every hard requirement: ampacity ≥ design current, feeder ≤ 3 %, branch ≤ 3 %, total ≤ 5 %, ≤ 6 parallel sets, ≤ 5 distinct large sizes, copper EGCs, proper duct‑bank assignments. All pass with documented margins.  
+* No placeholders, empty fields, or unfinished sections remain.  
+* The total installed cost ($74,840.99) tallies with the cost ledger and front‑sheet total.
+
+The deliverable package is complete, internally consistent, and satisfies all checklist items and design constraints.
